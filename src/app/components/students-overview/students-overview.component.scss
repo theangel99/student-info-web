@@ -1,0 +1,602 @@
+.students-overview-container {
+  padding: 0;
+  max-width: 100%;
+  margin: 0;
+  min-height: 100vh;
+  background: #f8f9fa;
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0;
+    padding: 0.75rem 1.5rem;
+    background: #3a3f4b;
+    border-radius: 0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+
+      .user-avatar {
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        i {
+          font-size: 1.25rem;
+          color: white;
+        }
+      }
+
+      .user-details {
+        display: flex;
+        flex-direction: column;
+        gap: 0.125rem;
+
+        .user-name {
+          font-size: 0.875rem;
+          font-weight: 600;
+          color: #ffffff;
+          line-height: 1;
+        }
+
+        .user-role {
+          font-size: 0.625rem;
+          font-weight: 500;
+          color: #9ca3af;
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
+          line-height: 1;
+        }
+      }
+    }
+
+    h1 {
+      margin: 0;
+      color: #e5e7eb;
+      font-size: 1rem;
+      font-weight: 500;
+      text-shadow: none;
+      letter-spacing: 0;
+    }
+  }
+
+  .actions {
+    margin: 0;
+    padding: 0.875rem 1.5rem;
+    background: #fafbfc;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  .courses-list {
+    display: block;
+    max-width: 300px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.95rem;
+  }
+
+  .form-field {
+    margin-bottom: 2rem;
+    padding-bottom: 10px;
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: #4a5568;
+      font-size: 0.8125rem;
+    }
+
+    input {
+      width: 100%;
+      border-radius: 4px;
+      border: 1px solid #cbd5e0;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.8125rem;
+      transition: all 0.15s ease;
+
+      &:focus {
+        border-color: #3182ce;
+        box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.1);
+        outline: none;
+      }
+    }
+
+    .p-error {
+      display: block;
+      margin-top: 0.25rem;
+      color: #e53e3e;
+      font-size: 0.75rem;
+      font-weight: 400;
+    }
+  }
+
+  .student-info {
+    background: #f7fafc;
+    padding: 0.75rem;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+    border: 1px solid #e2e8f0;
+
+    p {
+      margin: 0.375rem 0;
+      font-size: 0.8125rem;
+      color: #4a5568;
+
+      strong {
+        color: #2d3748;
+        font-weight: 500;
+      }
+    }
+  }
+}
+
+::ng-deep {
+  .p-datatable {
+    border-radius: 0;
+    overflow: visible;
+    box-shadow: none;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-top: none;
+    margin: 0 1.5rem 1.5rem 1.5rem;
+
+    .p-datatable-thead > tr > th {
+      background: #52576a;
+      color: #b8bcc8;
+      font-weight: 600;
+      padding: 0.625rem 0.75rem;
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border: none;
+      border-bottom: none;
+    }
+
+    .p-datatable-tbody > tr {
+      transition: background-color 0.15s ease;
+      border-bottom: 1px solid #e5e7eb;
+      background: #ffffff;
+
+      td {
+        padding: 0.5rem 0.75rem;
+        color: #374151;
+        font-size: 0.75rem;
+      }
+
+      &:nth-child(even) {
+        background: #fafbfc;
+      }
+
+      &:hover {
+        background: #f3f4f6 !important;
+      }
+
+      &:last-child {
+        border-bottom: none;
+      }
+    }
+  }
+
+  .p-button {
+    margin-right: 0.5rem;
+    border-radius: 4px;
+    font-weight: 500;
+    transition: background-color 0.15s ease;
+    box-shadow: none;
+    font-size: 0.8125rem;
+    padding: 0.5rem 1rem;
+
+    &:hover {
+      transform: none;
+      box-shadow: none;
+    }
+
+    &.p-button-success {
+      background: #2563eb;
+      border: 1px solid #2563eb;
+
+      &:hover {
+        background: #1d4ed8;
+        border-color: #1d4ed8;
+      }
+    }
+
+    // Icon-only buttons for actions (edit/delete)
+    &.p-button-rounded {
+      width: 2rem;
+      height: 2rem;
+      padding: 0;
+      margin-right: 0.25rem;
+      background: #f7fafc;
+      border: 1px solid #e2e8f0;
+      color: #4a5568;
+
+      &:hover {
+        background: #edf2f7;
+        border-color: #cbd5e0;
+      }
+
+      &.p-button-warning {
+        background: #f7fafc;
+        border: 1px solid #e2e8f0;
+        color: #ed8936;
+
+        &:hover {
+          background: #fff5f0;
+          border-color: #fed7d7;
+          color: #dd6b20;
+        }
+      }
+
+      &.p-button-danger {
+        background: #f7fafc;
+        border: 1px solid #e2e8f0;
+        color: #e53e3e;
+
+        &:hover {
+          background: #fff5f5;
+          border-color: #fed7d7;
+          color: #c53030;
+        }
+      }
+    }
+  }
+
+  .p-dialog {
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+
+    .p-dialog-header {
+      background: #2c3e50;
+      color: white;
+      padding: 0.875rem 1rem;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      border-bottom: 1px solid #34495e;
+    }
+
+    .p-dialog-content {
+      padding: 1rem;
+      background: #ffffff;
+    }
+
+    .p-dialog-footer {
+      padding: 0.75rem 1rem;
+      background: #f7fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+  }
+
+  .p-multiselect {
+    width: 100%;
+    border-radius: 4px;
+    border: 1px solid #cbd5e0;
+    transition: all 0.15s ease;
+    font-size: 0.8125rem;
+
+    &:not(.p-disabled):hover {
+      border-color: #3182ce;
+    }
+
+    &.p-focus {
+      border-color: #3182ce;
+      box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.1);
+    }
+  }
+
+  .p-multiselect-panel {
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border: 1px solid #cbd5e0;
+
+    .p-multiselect-header {
+      background: #f7fafc;
+      border-radius: 4px 4px 0 0;
+      padding: 0.625rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .p-multiselect-items {
+      padding: 0.375rem;
+
+      .p-multiselect-item {
+        border-radius: 3px;
+        margin: 0.0625rem 0;
+        padding: 0.375rem 0.625rem;
+        transition: background-color 0.15s ease;
+        color: #2d3748;
+        font-size: 0.8125rem;
+
+        &:hover {
+          background: #edf2f7;
+        }
+
+      &.p-highlight {
+        background: #2563eb;
+        color: white;
+      }
+      }
+    }
+  }
+
+  .p-toast {
+    z-index: 9999;
+
+    .p-toast-message {
+      border-radius: 4px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      backdrop-filter: none;
+
+      &.p-toast-message-success {
+        background: #48bb78;
+        border: none;
+      }
+
+      &.p-toast-message-error {
+        background: #e53e3e;
+        border: none;
+      }
+    }
+  }
+
+  .p-confirm-dialog {
+    border-radius: 6px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+
+    .p-dialog-header {
+      background: #2c3e50;
+      color: white;
+      border-radius: 6px 6px 0 0;
+    }
+  }
+
+  .p-paginator {
+    background: #fafbfc;
+    border-radius: 0;
+    padding: 0.75rem !important;
+    border-top: 1px solid #e5e7eb;
+    overflow-x: auto;
+    overflow-y: visible !important;
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    min-height: 3rem !important;
+
+    &::-webkit-scrollbar {
+      height: 5px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: #edf2f7;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: #cbd5e0;
+
+      &:hover {
+        background: #a0aec0;
+      }
+    }
+
+    .p-paginator-left-content {
+      display: flex !important;
+      align-items: center !important;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      color: #6b7280;
+      flex-shrink: 0;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    .p-paginator-current {
+      font-size: 0.75rem;
+      color: #6b7280;
+      padding: 0 !important;
+      margin: 0 !important;
+      white-space: nowrap;
+    }
+
+    .p-paginator-rpp-options {
+      display: flex !important;
+      align-items: center !important;
+      gap: 0.575rem;
+      margin: 0 !important;
+      padding: 0 !important;
+
+      .p-dropdown {
+        margin: 0 !important;
+      }
+    }
+
+    .p-paginator-pages {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 0.125rem;
+    }
+
+    .p-paginator-page,
+    .p-paginator-next,
+    .p-paginator-prev,
+    .p-paginator-first,
+    .p-paginator-last {
+      border-radius: 3px;
+      transition: background-color 0.15s ease;
+      margin: 0;
+      min-width: 1.75rem;
+      height: 1.75rem;
+      font-size: 0.75rem;
+      flex-shrink: 0;
+
+      &:hover {
+        background: #edf2f7;
+      }
+
+      &.p-highlight {
+        background: #2563eb;
+        border-color: transparent;
+        color: white;
+      }
+    }
+  }
+
+  // Fix for rows per page dropdown
+  .p-dropdown {
+    border-radius: 4px;
+    border: 1px solid #cbd5e0;
+    font-size: 0.75rem;
+    height: 1.75rem !important;
+    min-height: 1.75rem !important;
+    max-height: 1.75rem !important;
+    min-width: 4rem;
+    background: white;
+    position: relative;
+    flex-shrink: 0;
+
+    .p-dropdown-label {
+      padding: 0.25rem 0.5rem !important;
+      font-size: 0.75rem;
+      line-height: 1.25rem !important;
+      display: flex;
+      align-items: center;
+    }
+
+    .p-dropdown-trigger {
+      width: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    &:hover {
+      border-color: #3182ce;
+    }
+
+    &.p-focus {
+      border-color: #3182ce;
+      box-shadow: 0 0 0 2px rgba(49, 130, 206, 0.1);
+    }
+  }
+
+  .p-dropdown-panel {
+    border-radius: 4px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2) !important;
+    border: 1px solid #cbd5e0;
+    z-index: 9999 !important;
+    background: white;
+    min-width: 5rem !important;
+    max-width: 8rem !important;
+
+    .p-dropdown-items-wrapper {
+      max-height: 200px !important;
+      overflow-y: auto !important;
+      overflow-x: hidden;
+      pointer-events: auto !important;
+
+      &::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      &::-webkit-scrollbar-track {
+        background: #f7fafc;
+        border-radius: 4px;
+        margin: 4px 0;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background: #a0aec0;
+        border-radius: 4px;
+
+        &:hover {
+          background: #718096;
+        }
+      }
+    }
+
+    .p-dropdown-items {
+      padding: 0.25rem 0;
+    }
+
+    .p-dropdown-item {
+      padding: 0.5rem 0.75rem;
+      font-size: 0.75rem;
+      transition: background-color 0.1s ease;
+      cursor: pointer !important;
+      user-select: none;
+      white-space: nowrap;
+      margin: 0;
+      pointer-events: auto !important;
+
+      &:hover {
+        background: #edf2f7 !important;
+      }
+
+      &.p-highlight {
+        background: #2563eb !important;
+        color: white !important;
+      }
+
+      &:focus {
+        outline: none;
+        background: #edf2f7;
+      }
+    }
+  }
+
+  // Prevent any margin/padding changes when dropdown opens
+  .p-paginator-rpp-options,
+  .p-paginator-left-content,
+  .p-paginator-current,
+  .p-paginator .p-dropdown {
+    margin: 0 !important;
+  }
+
+  // Ensure table wrapper doesn't interfere with pagination
+  .p-datatable-wrapper {
+    overflow-x: auto;
+    overflow-y: visible;
+  }
+
+  // Make sure paginator container doesn't clip dropdown
+  .p-datatable .p-paginator-bottom {
+    overflow: visible !important;
+  }
+
+  // Keep dropdown open when hovering over it
+  .p-dropdown-panel:hover,
+  .p-dropdown-items-wrapper:hover,
+  .p-dropdown-item:hover {
+    display: block !important;
+    visibility: visible !important;
+  }
+
+  // Prevent dropdown from being cut off
+  .p-dropdown-panel.p-connected-overlay-enter-done {
+    display: block !important;
+  }
+
+  .p-inputtext {
+    border-radius: 4px;
+    border: 1px solid #cbd5e0;
+    transition: border-color 0.15s ease;
+    font-size: 0.8125rem;
+    margin: 10px;
+
+    &:enabled:focus {
+      border-color: #3182ce;
+      box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.1);
+    }
+  }
+}

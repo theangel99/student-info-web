@@ -1,0 +1,464 @@
+{
+  "students": [
+    {
+      "id": 2,
+      "firstName": "Ana",
+      "lastName": "Horvat",
+      "email": "ana.horvat@example.com",
+      "enrollmentDate": "2025-09-15",
+      "courses": [
+        "Matematika",
+        "Umetnost",
+        "Geografija"
+      ]
+    },
+    {
+      "id": 3,
+      "firstName": "Matej",
+      "lastName": "Kovač",
+      "email": "matej.kovac@example.com",
+      "enrollmentDate": "2025-09-20",
+      "courses": [
+        "Biologija",
+        "Računalništvo"
+      ]
+    },
+    {
+      "id": 4,
+      "firstName": "Eva",
+      "lastName": "Krajnc",
+      "email": "eva.krajnc@example.com",
+      "enrollmentDate": "2025-09-20",
+      "courses": [
+        "Fizika",
+        "Matematika",
+        "Računalništvo"
+      ]
+    },
+    {
+      "id": 5,
+      "firstName": "Jan",
+      "lastName": "Zupan",
+      "email": "jan.zupan@example.com",
+      "enrollmentDate": "2025-09-27",
+      "courses": [
+        "Elektrotehnika",
+        "Matematika"
+      ]
+    },
+    {
+      "id": 6,
+      "firstName": "Maja",
+      "lastName": "Kos",
+      "email": "maja.kos@example.com",
+      "enrollmentDate": "2025-09-29",
+      "courses": [
+        "Fotografija",
+        "Zdravstvena nega",
+        "Geografija"
+      ]
+    },
+    {
+      "id": 7,
+      "firstName": "Tim",
+      "lastName": "Petrič",
+      "email": "tim.petric@example.com",
+      "enrollmentDate": "2025-09-30",
+      "courses": [
+        "Umetnost",
+        "Matematika",
+        "Angleščina"
+      ]
+    },
+    {
+      "id": 8,
+      "firstName": "Nika",
+      "lastName": "Golob",
+      "email": "nika.golob@example.com",
+      "enrollmentDate": "2025-09-30",
+      "courses": [
+        "Ekonomija",
+        "Umetnost",
+        "Kemija"
+      ]
+    },
+    {
+      "id": 9,
+      "firstName": "David",
+      "lastName": "Mlakar",
+      "email": "david.mlakar@example.com",
+      "enrollmentDate": "2025-10-02",
+      "courses": [
+        "Ekonomija",
+        "Biologija"
+      ]
+    },
+    {
+      "id": 10,
+      "firstName": "Sara",
+      "lastName": "Potočnik",
+      "email": "sara.potocnik@example.com",
+      "enrollmentDate": "2025-10-03",
+      "courses": [
+        "Biologija"
+      ]
+    },
+    {
+      "id": 11,
+      "firstName": "Gal",
+      "lastName": "Vidmar",
+      "email": "gal.vidmar@example.com",
+      "enrollmentDate": "2025-10-05",
+      "courses": [
+        "Psihologija",
+        "Umetnost"
+      ]
+    },
+    {
+      "id": 12,
+      "firstName": "Ema",
+      "lastName": "Petek",
+      "email": "ema.petek@example.com",
+      "enrollmentDate": "2025-10-01",
+      "courses": [
+        "Računovodstvo",
+        "Biologija",
+        "Arhitektura",
+        "Fizika"
+      ]
+    },
+    {
+      "id": 13,
+      "firstName": "Filip",
+      "lastName": "Hribar",
+      "email": "filip.hribar@example.com",
+      "enrollmentDate": "2025-10-04",
+      "courses": [
+        "Psihologija",
+        "Zgodovina",
+        "Računalništvo"
+      ]
+    },
+    {
+      "id": 14,
+      "firstName": "Lara",
+      "lastName": "Prijatelj",
+      "email": "lara.prijatelj@example.com",
+      "enrollmentDate": "2025-10-02",
+      "courses": [
+        "Geografija"
+      ]
+    },
+    {
+      "id": 15,
+      "firstName": "Mark",
+      "lastName": "Močnik",
+      "email": "mark.mocnik@example.com",
+      "enrollmentDate": "2025-10-06",
+      "courses": [
+        "Računalništvo",
+        "Geografija",
+        "Biologija",
+        "Zgodovina"
+      ]
+    },
+    {
+      "id": 16,
+      "firstName": "Nina",
+      "lastName": "Kavčič",
+      "email": "nina.kavcic@example.com",
+      "enrollmentDate": "2025-10-01",
+      "courses": [
+        "Psihologija",
+        "Angleščina"
+      ]
+    },
+    {
+      "id": 17,
+      "firstName": "Anže",
+      "lastName": "Medved",
+      "email": "anze.medved@example.com",
+      "enrollmentDate": "2025-10-03",
+      "courses": [
+        "Zgodovina",
+        "Umetnost"
+      ]
+    },
+    {
+      "id": 18,
+      "firstName": "Teja",
+      "lastName": "Babnik",
+      "email": "teja.babnik@example.com",
+      "enrollmentDate": "2025-10-05",
+      "courses": [
+        "Računalništvo",
+        "Angleščina",
+        "Geografija"
+      ]
+    },
+    {
+      "id": 19,
+      "firstName": "Žan",
+      "lastName": "Erjavec",
+      "email": "zan.erjavec@example.com",
+      "enrollmentDate": "2025-10-02",
+      "courses": [
+        "Arhitektura",
+        "Umetnost"
+      ]
+    },
+    {
+      "id": 20,
+      "firstName": "Klara",
+      "lastName": "Rozman",
+      "email": "klara.rozman@example.com",
+      "enrollmentDate": "2025-10-04",
+      "courses": [
+        "Fotografija",
+        "Geografija",
+        "Ekonomija",
+        "Zdravstvena nega",
+        "Arhitektura"
+      ]
+    },
+    {
+      "id": 21,
+      "firstName": "Blaž",
+      "lastName": "Kovačič",
+      "email": "blaz.kovacic@example.com",
+      "enrollmentDate": "2025-10-05",
+      "courses": [
+        "Geografija",
+        "Fizika",
+        "Ekonomija",
+        "Zgodovina"
+      ]
+    },
+    {
+      "id": 22,
+      "firstName": "Zala",
+      "lastName": "Kalan",
+      "email": "zala.kalan@example.com",
+      "enrollmentDate": "2025-10-09",
+      "courses": [
+        "Zgodovina",
+        "Ekonomija"
+      ]
+    },
+    {
+      "id": 23,
+      "firstName": "Rok",
+      "lastName": "Debeljak",
+      "email": "rok.debeljak@example.com",
+      "enrollmentDate": "2025-10-09",
+      "courses": [
+        "Novinarstvo",
+        "Arhitektura"
+      ]
+    },
+    {
+      "id": 24,
+      "firstName": "Anja",
+      "lastName": "Jereb",
+      "email": "anja.jereb@example.com",
+      "enrollmentDate": "2025-10-09",
+      "courses": [
+        "Računovodstvo",
+        "Kemija",
+        "Umetnost",
+        "Računalništvo"
+      ]
+    },
+    {
+      "id": 25,
+      "firstName": "Nejc",
+      "lastName": "Štular",
+      "email": "nejc.stular@example.com",
+      "enrollmentDate": "2025-10-09",
+      "courses": [
+        "Fotografija",
+        "Umetnost"
+      ]
+    },
+    {
+      "id": 26,
+      "firstName": "Petra",
+      "lastName": "Fabjan",
+      "email": "petra.fabjan@example.com",
+      "enrollmentDate": "2025-10-09",
+      "courses": [
+        "Zdravstvena nega",
+        "Arhitektura",
+        "Psihologija",
+        "Biologija"
+      ]
+    },
+    {
+      "id": 27,
+      "firstName": "Urban",
+      "lastName": "Kranjc",
+      "email": "urban.kranjc@example.com",
+      "enrollmentDate": "2025-10-09",
+      "courses": [
+        "Kemija",
+        "Elektrotehnika",
+        "Novinarstvo",
+        "Fizika",
+        "Arhitektura"
+      ]
+    },
+    {
+      "id": 28,
+      "firstName": "Ines",
+      "lastName": "Božič",
+      "email": "ines.bozic@example.com",
+      "enrollmentDate": "2025-10-09",
+      "courses": [
+        "Biologija"
+      ]
+    },
+    {
+      "id": 29,
+      "firstName": "Gregor",
+      "lastName": "Pintarič",
+      "email": "gregor.pintaric@example.com",
+      "enrollmentDate": "2025-10-13",
+      "courses": [
+        "Angleščina",
+        "Zdravstvena nega"
+      ]
+    },
+    {
+      "id": 30,
+      "firstName": "Špela",
+      "lastName": "Završnik",
+      "email": "spela.zavrsnik@example.com",
+      "enrollmentDate": "2025-10-10",
+      "courses": [
+        "Arhitektura",
+        "Fotografija",
+        "Računovodstvo"
+      ]
+    },
+    {
+      "id": 31,
+      "firstName": "Matic",
+      "lastName": "Kunstelj",
+      "email": "matic.kunstelj@example.com",
+      "enrollmentDate": "2025-10-10",
+      "courses": [
+        "Fotografija",
+        "Matematika",
+        "Biologija"
+      ]
+    },
+    {
+      "id": 32,
+      "firstName": "Tina",
+      "lastName": "Oblak",
+      "email": "tina.oblak@example.com",
+      "enrollmentDate": "2025-10-13",
+      "courses": [
+        "Fotografija",
+        "Umetnost",
+        "Ekonomija"
+      ]
+    },
+    {
+      "id": 33,
+      "firstName": "Luka",
+      "lastName": "Pirnat",
+      "email": "luka.pirnat@example.com",
+      "enrollmentDate": "2025-10-13",
+      "courses": [
+        "Zdravstvena nega"
+      ]
+    },
+    {
+      "id": 34,
+      "firstName": "Katja",
+      "lastName": "Tomažič",
+      "email": "katja.tomazic@example.com",
+      "enrollmentDate": "2025-10-15",
+      "courses": [
+        "Matematika",
+        "Umetnost"
+      ]
+    },
+    {
+      "id": 35,
+      "firstName": "Marko",
+      "lastName": "Koren",
+      "email": "marko.koren@example.com",
+      "enrollmentDate": "2025-10-19",
+      "courses": [
+        "Angleščina",
+        "Elektrotehnika",
+        "Biologija",
+        "Zdravstvena nega",
+        "Ekonomija"
+      ]
+    },
+    {
+      "id": 36,
+      "firstName": "Neža",
+      "lastName": "Stanovnik",
+      "email": "neza.stanovnik@example.com",
+      "enrollmentDate": "2025-10-22",
+      "courses": [
+        "Elektrotehnika",
+        "Zgodovina"
+      ]
+    },
+    {
+      "id": 37,
+      "firstName": "Jaka",
+      "lastName": "Lampret",
+      "email": "jaka.lampret@example.com",
+      "enrollmentDate": "2025-10-24",
+      "courses": [
+        "Angleščina",
+        "Elektrotehnika"
+      ]
+    },
+    {
+      "id": 38,
+      "firstName": "Maša",
+      "lastName": "Pavlin",
+      "email": "masa.pavlin@example.com",
+      "enrollmentDate": "2025-10-25",
+      "courses": [
+        "Ekonomija",
+        "Novinarstvo",
+        "Matematika",
+        "Fizika",
+        "Angleščina"
+      ]
+    },
+    {
+      "id": 39,
+      "firstName": "Aljaž",
+      "lastName": "Černela",
+      "email": "aljaz.cernela@example.com",
+      "enrollmentDate": "2025-10-28",
+      "courses": [
+        "Glasba",
+        "Geografija",
+        "Fizika",
+        "Biologija"
+      ]
+    },
+    {
+      "id": 42,
+      "firstName": "Rok",
+      "lastName": "Veber",
+      "email": "test@gmail.com",
+      "enrollmentDate": "2025-11-03",
+      "courses": [
+        "Fotografija",
+        "Računalništvo",
+        "Fizika"
+      ]
+    }
+  ]
+}
