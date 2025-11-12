@@ -9,7 +9,8 @@
       "courses": [
         "Matematika",
         "Umetnost",
-        "Geografija"
+        "Geografija",
+        "Fizika"
       ]
     },
     {
@@ -146,7 +147,8 @@
       "email": "lara.prijatelj@example.com",
       "enrollmentDate": "2025-10-02",
       "courses": [
-        "Geografija"
+        "Matematika",
+        "Fizika"
       ]
     },
     {
@@ -156,9 +158,7 @@
       "email": "mark.mocnik@example.com",
       "enrollmentDate": "2025-10-06",
       "courses": [
-        "Računalništvo",
         "Geografija",
-        "Biologija",
         "Zgodovina"
       ]
     },
@@ -382,7 +382,10 @@
       "enrollmentDate": "2025-10-15",
       "courses": [
         "Matematika",
-        "Umetnost"
+        "Umetnost",
+        "Biologija",
+        "Geografija",
+        "Zgodovina"
       ]
     },
     {

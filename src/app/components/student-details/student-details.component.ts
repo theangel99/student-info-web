@@ -4,14 +4,21 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { CardModule } from 'primeng/card';
 import { ButtonModule } from 'primeng/button';
 import { ChipModule } from 'primeng/chip';
+import { DialogModule } from 'primeng/dialog';
+import { MultiSelectModule } from 'primeng/multiselect';
+import { FormsModule, ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { ToastModule } from 'primeng/toast';
+import { MessageService } from 'primeng/api';
 import { StudentService } from '../../services/student.service';
 import { Student } from '../../models/student.model';
 
 @Component({
   selector: 'app-student-details',
   standalone: true,
-  imports: [CommonModule, CardModule, ButtonModule, ChipModule],
+  imports: [CommonModule, CardModule, ButtonModule, ChipModule, DialogModule, MultiSelectModule, FormsModule, ReactiveFormsModule, ToastModule],
+  providers: [MessageService],
   template: `
+    <p-toast></p-toast>
     <div class="details-container">
       <div class="header-actions">
         <p-button
@@ -70,7 +77,15 @@ import { Student } from '../../models/student.model';
           </div>
 
           <div class="courses-section">
-            <h2>Vpisani predmeti</h2>
+            <div class="courses-header">
+              <h2>Vpisani predmeti</h2>
+              <p-button
+                icon="pi pi-pencil"
+                label="Uredi predmete"
+                styleClass="p-button-sm"
+                (onClick)="showEditDialog()">
+              </p-button>
+            </div>
             <div class="courses-list">
               <p-chip *ngFor="let course of student.courses" [label]="course" styleClass="course-chip"></p-chip>
             </div>
@@ -97,6 +112,53 @@ import { Student } from '../../models/student.model';
         <i class="pi pi-spin pi-spinner"></i>
         <p>Nalaganje...</p>
       </div>
+
+      <!-- Edit Student Courses Dialog -->
+      <p-dialog
+        [(visible)]="displayEditDialog"
+        [modal]="true"
+        [style]="{ width: '450px' }"
+        header="Uredi predmete študenta"
+        [draggable]="false"
+        [resizable]="false">
+        <form [formGroup]="editStudentForm">
+          <div class="form-group">
+            <label for="courses">Predmeti *</label>
+            <p-multiSelect
+              id="courses"
+              formControlName="courses"
+              [options]="availableCourses"
+              placeholder="Izberi predmete"
+              [style]="{ width: '100%' }"
+              optionLabel="label"
+              optionValue="value"
+              [showToggleAll]="true"
+              [filter]="true"
+              filterBy="label"
+              appendTo="body"
+              [panelStyle]="{ 'max-height': '300px' }">
+            </p-multiSelect>
+            <small *ngIf="editStudentForm.get('courses')?.invalid && editStudentForm.get('courses')?.touched" class="error-message">
+              Izbrati morate vsaj en predmet
+            </small>
+          </div>
+        </form>
+
+        <ng-template pTemplate="footer">
+          <p-button
+            label="Prekliči"
+            icon="pi pi-times"
+            styleClass="p-button-text"
+            (onClick)="displayEditDialog = false">
+          </p-button>
+          <p-button
+            label="Posodobi"
+            icon="pi pi-check"
+            (onClick)="updateStudentCourses()"
+            [disabled]="editStudentForm.invalid">
+          </p-button>
+        </ng-template>
+      </p-dialog>
     </div>
   `,
   styles: [`
@@ -104,6 +166,23 @@ import { Student } from '../../models/student.model';
       padding: 2rem;
       max-width: 900px;
       margin: 0 auto;
+      overflow-x: hidden;
+    }
+
+    .student-details {
+      width: 100%;
+    }
+
+    ::ng-deep .student-details .p-card {
+      overflow: hidden;
+    }
+
+    ::ng-deep .student-details .p-card .p-card-body {
+      overflow: hidden;
+    }
+
+    ::ng-deep .student-details .p-card .p-card-content {
+      overflow: hidden;
     }
 
     .header-actions {
@@ -180,13 +259,22 @@ import { Student } from '../../models/student.model';
       margin-top: 2rem;
       padding-top: 2rem;
       border-top: 1px solid #e2e8f0;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .courses-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
     }
 
     .courses-section h2 {
       font-size: 1.25rem;
       font-weight: 600;
       color: #1e293b;
-      margin-bottom: 1rem;
+      margin: 0;
       display: flex;
       align-items: center;
       gap: 0.5rem;
@@ -200,12 +288,21 @@ import { Student } from '../../models/student.model';
       display: flex;
       flex-wrap: wrap;
       gap: 0.75rem;
+      width: 100%;
+      overflow-x: hidden;
     }
 
     ::ng-deep .course-chip {
       background: #fee2e2;
       color: #991b1b;
       font-weight: 500;
+      white-space: nowrap;
+      max-width: 100%;
+    }
+
+    ::ng-deep .course-chip .p-chip-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
 
@@ -232,6 +329,36 @@ import { Student } from '../../models/student.model';
       margin-bottom: 2rem;
     }
 
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .error-message {
+      display: block;
+      color: #dc2626;
+      margin-top: 0.25rem;
+    }
+
+    ::ng-deep .p-dialog {
+      overflow: visible !important;
+    }
+
+    ::ng-deep .p-dialog .p-dialog-content {
+      overflow: visible !important;
+    }
+
+    ::ng-deep .p-multiselect-panel {
+      z-index: 1101 !important;
+      max-height: 300px;
+    }
+
     @media (max-width: 768px) {
       .details-container {
         padding: 1rem;
@@ -251,7 +378,19 @@ import { Student } from '../../models/student.model';
         grid-template-columns: 1fr;
       }
 
+      .courses-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
 
+      .courses-list {
+        width: 100%;
+      }
+
+      ::ng-deep .course-chip {
+        font-size: 0.875rem;
+      }
     }
   `]
 })
@@ -259,12 +398,39 @@ export class StudentDetailsComponent implements OnInit {
   student: Student | null = null;
   loading: boolean = true;
   studentId: number = 0;
+  displayEditDialog = false;
+  editStudentForm!: FormGroup;
+
+  availableCourses = [
+    { label: 'Matematika', value: 'Matematika' },
+    { label: 'Fizika', value: 'Fizika' },
+    { label: 'Računalništvo', value: 'Računalništvo' },
+    { label: 'Biologija', value: 'Biologija' },
+    { label: 'Kemija', value: 'Kemija' },
+    { label: 'Angleščina', value: 'Angleščina' },
+    { label: 'Zgodovina', value: 'Zgodovina' },
+    { label: 'Geografija', value: 'Geografija' },
+    { label: 'Umetnost', value: 'Umetnost' },
+    { label: 'Glasba', value: 'Glasba' },
+    { label: 'Ekonomija', value: 'Ekonomija' },
+    { label: 'Psihologija', value: 'Psihologija' },
+    { label: 'Arhitektura', value: 'Arhitektura' },
+    { label: 'Zdravstvena nega', value: 'Zdravstvena nega' },
+    { label: 'Računovodstvo', value: 'Računovodstvo' },
+    { label: 'Novinarstvo', value: 'Novinarstvo' },
+    { label: 'Elektrotehnika', value: 'Elektrotehnika' },
+    { label: 'Fotografija', value: 'Fotografija' }
+  ];
 
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-    private studentService: StudentService
-  ) {}
+    private studentService: StudentService,
+    private fb: FormBuilder,
+    private messageService: MessageService
+  ) {
+    this.initializeForm();
+  }
 
   ngOnInit(): void {
     this.route.params.subscribe(params => {
@@ -292,7 +458,47 @@ export class StudentDetailsComponent implements OnInit {
     this.router.navigate(['/overview']);
   }
 
+  initializeForm(): void {
+    this.editStudentForm = this.fb.group({
+      courses: [[], [Validators.required, Validators.minLength(1)]]
+    });
+  }
 
+  showEditDialog(): void {
+    if (this.student) {
+      this.editStudentForm.patchValue({
+        courses: this.student.courses
+      });
+      this.displayEditDialog = true;
+    }
+  }
 
+  updateStudentCourses(): void {
+    if (this.editStudentForm.valid && this.student) {
+      const updatedStudent: Student = {
+        ...this.student,
+        courses: this.editStudentForm.value.courses
+      };
 
+      this.studentService.updateStudent(this.student.id!, updatedStudent).subscribe({
+        next: (student) => {
+          this.student = student;
+          this.displayEditDialog = false;
+          this.messageService.add({
+            severity: 'success',
+            summary: 'Uspeh',
+            detail: 'Predmeti študenta uspešno posodobljeni'
+          });
+        },
+        error: (error) => {
+          this.messageService.add({
+            severity: 'error',
+            summary: 'Napaka',
+            detail: 'Napaka pri posodabljanju predmetov'
+          });
+          console.error('Error updating student courses:', error);
+        }
+      });
+    }
+  }
 }
